@@ -7,6 +7,8 @@ import dados.SitiosMigratorios;
 import dados.SitiosMigratorios.Corredor;
 import dados.SitiosMigratorios.Referencia;
 import dados.SitiosMigratorios.Sitio;
+import dados.ZonasDeRisco;
+import dados.ZonasDeRisco.Zona;
 import grafo.Geo;
 import grafo.GrafoOceanico;
 import saida.MapaRotas;
@@ -34,6 +36,8 @@ import java.util.Locale;
 public final class Main {
 
     private static final String LINHA = "=".repeat(78);
+    /** Multiplicador do custo de navegar dentro de uma zona de risco. */
+    private static final float PENALIDADE_RISCO = 10f;
 
     public static void main(String[] args) throws IOException {
         Locale.setDefault(Locale.forLanguageTag("pt-BR"));
@@ -134,7 +138,7 @@ public final class Main {
         salvarMatriz(new File(pastaSaida, "distancias_maritimas_km.csv"), sitios, mar);
 
         // ------------------------------------------------------------------
-        secao("7. RESPOSTA AO PROBLEMA: ROTAS DOS CORREDORES DOCUMENTADOS");
+        secao("7. RESPOSTA AO PROBLEMA: MENOR ROTA MARÍTIMA DE CADA CORREDOR DOCUMENTADO");
         System.out.printf("%-11s %12s %12s %8s   %s%n", "Corredor", "Mar (km)", "Reta (km)", "Desvio", "Fonte");
         List<int[]> rotas = new ArrayList<>();
         try (PrintWriter pw = new PrintWriter(new File(pastaSaida, "rotas_corredores.csv"), StandardCharsets.UTF_8)) {
@@ -192,7 +196,59 @@ public final class Main {
         }
 
         // ------------------------------------------------------------------
-        secao("8. REDE DE CORREDORES: FLOYD-WARSHALL E FECHO TRANSITIVO");
+        secao("8. RESPOSTA AO PROBLEMA: CORREDORES QUE PASSAM POR ZONAS DE RISCO");
+        Zona[] zonas = ZonasDeRisco.ZONAS;
+        int[] verticesNaZona = new int[zonas.length];
+        float[] fator = new float[g.n];
+        for (int v = 0; v < g.n; v++) {
+            int z = ZonasDeRisco.zonaDe(g.lat(v), g.lon(v));
+            fator[v] = z >= 0 ? PENALIDADE_RISCO : 1f;
+            if (z >= 0) {
+                verticesNaZona[z]++;
+            }
+        }
+        System.out.println("Zonas de risco documentado (vértices do grafo dentro de cada uma):");
+        for (int z = 0; z < zonas.length; z++) {
+            System.out.printf("  %s %-48s %-45s %,7d vért.  [%s]%n", zonas[z].sigla, zonas[z].nome,
+                    zonas[z].ameaca, verticesNaZona[z], zonas[z].fonte);
+        }
+        System.out.println();
+        System.out.printf("Rota mínima x rota de menor risco (Dijkstra com peso x%.0f dentro das zonas):%n",
+                (double) PENALIDADE_RISCO);
+        System.out.printf("%-11s %9s %9s %7s  %-9s | %9s %9s %8s%n", "Corredor", "Rota km", "Risco km", "Risco%",
+                "Zonas", "Alt. km", "Risco km", "Extra km");
+        List<int[]> rotasSeguras = new ArrayList<>();
+        Dijkstra[] arvoresSeguras = new Dijkstra[k];
+        int corredoresEmRisco = 0;
+        for (int ci = 0; ci < SitiosMigratorios.CORREDORES.length; ci++) {
+            Corredor c = SitiosMigratorios.CORREDORES[ci];
+            int[] rota = rotas.get(ci);
+            double[] r1 = exposicao(g, rota);
+            if (arvoresSeguras[c.a] == null) {
+                arvoresSeguras[c.a] = new Dijkstra(g, vert[c.a], fator);
+            }
+            int[] segura = arvoresSeguras[c.a].caminho(vert[c.a], vert[c.b]);
+            rotasSeguras.add(segura);
+            double[] r2 = exposicao(g, segura);
+            StringBuilder zs = new StringBuilder();
+            for (int z = 0; z < zonas.length; z++) {
+                if (r1[2 + z] > 0) {
+                    zs.append(zs.length() > 0 ? "," : "").append(zonas[z].sigla);
+                }
+            }
+            if (r1[1] > 0) {
+                corredoresEmRisco++;
+            }
+            System.out.printf("%-3s – %-5s %,9.0f %,9.0f %6.1f%%  %-9s | %,9.0f %,9.0f %,8.0f%n",
+                    sitios[c.a].sigla, sitios[c.b].sigla, r1[0], r1[1], 100 * r1[1] / r1[0],
+                    zs.length() > 0 ? zs : "-", r2[0], r2[1], r2[0] - r1[0]);
+        }
+        System.out.printf("%d de %d corredores atravessam pelo menos uma zona de risco.%n",
+                corredoresEmRisco, SitiosMigratorios.CORREDORES.length);
+        System.out.println("Obs.: quando o próprio sítio fica dentro de uma zona, parte do risco é inevitável.");
+
+        // ------------------------------------------------------------------
+        secao("9. REDE DE CORREDORES: FLOYD-WARSHALL E FECHO TRANSITIVO");
         double[][] w = new double[k][k];
         for (double[] linha : w) {
             Arrays.fill(linha, FloydWarshall.INF);
@@ -270,7 +326,7 @@ public final class Main {
                 semNeg ? "não" : "sim");
 
         // ------------------------------------------------------------------
-        secao("9. ARQUIVOS GERADOS");
+        secao("10. ARQUIVOS GERADOS");
         String[] rotulos = new String[k];
         boolean[] rep = new boolean[k];
         for (int i = 0; i < k; i++) {
@@ -278,13 +334,34 @@ public final class Main {
             rep[i] = sitios[i].reproducao;
         }
         File png = new File(pastaSaida, "mapa_rotas.png");
-        MapaRotas.salvar(g, rotas, vert, rotulos, rep, 2400, png);
-        System.out.println("  " + png.getPath() + "  (mapa das rotas mínimas dos corredores)");
+        MapaRotas.salvar(g, rotas, rotasSeguras, zonas, vert, rotulos, rep, 2400, png);
+        System.out.println("  " + png.getPath() + "  (mapa das rotas mínimas, rotas de menor risco e zonas de risco)");
         System.out.println("  " + new File(pastaSaida, "rotas_corredores.csv").getPath()
                 + "  (coordenadas de cada rota)");
         System.out.println("  " + new File(pastaSaida, "distancias_maritimas_km.csv").getPath()
                 + "  (matriz de distâncias por mar entre os sítios)");
         System.out.printf("%nTempo total: %.1f s%n", (System.nanoTime() - t0) / 1e9);
+    }
+
+    /**
+     * Comprimento real da rota e quanto dela está dentro de zonas de risco.
+     * Devolve {total km, km em risco, km na zona 0, km na zona 1, ...};
+     * cada aresta conta para a zona do vértice em que ela chega.
+     */
+    private static double[] exposicao(GrafoOceanico g, int[] rota) {
+        double[] r = new double[2 + ZonasDeRisco.ZONAS.length];
+        for (int i = 0; i + 1 < rota.length; i++) {
+            int u = rota[i];
+            int v = rota[i + 1];
+            double km = Geo.haversineKm(g.lat(u), g.lon(u), g.lat(v), g.lon(v));
+            r[0] += km;
+            int z = ZonasDeRisco.zonaDe(g.lat(v), g.lon(v));
+            if (z >= 0) {
+                r[1] += km;
+                r[2 + z] += km;
+            }
+        }
+        return r;
     }
 
     /** Guarda a árvore de caminhos mínimos de i se ela for usada para desenhar alguma rota. */

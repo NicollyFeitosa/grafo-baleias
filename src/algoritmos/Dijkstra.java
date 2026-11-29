@@ -34,9 +34,22 @@ public final class Dijkstra {
     public int extraidos;
 
     private final GrafoOceanico g;
+    /** Fator multiplicativo do peso ao entrar em cada vértice (null = 1). */
+    private final float[] fator;
 
     public Dijkstra(GrafoOceanico g, int s) {
+        this(g, s, null);
+    }
+
+    /**
+     * Dijkstra com função peso w'(u, v) = w(u, v) * fator[v]. Com fator >= 1
+     * nas zonas de risco, o caminho mínimo segundo w' é a rota que equilibra
+     * distância e exposição ao risco. Os pesos continuam não negativos, então
+     * o algoritmo continua correto.
+     */
+    public Dijkstra(GrafoOceanico g, int s, float[] fator) {
         this.g = g;
+        this.fator = fator;
         this.d = new double[g.n];
         this.pi = new int[g.n];
         executar(s);
@@ -82,7 +95,8 @@ public final class Dijkstra {
                 int v = g.adj[e];
                 // Com pesos não negativos, RELAX nunca diminui v.d de um v já
                 // em S; o teste !emS[v] só evita DECREASE-KEY em quem saiu da fila.
-                if (!emS[v] && relaxa(u, v, g.peso[e])) {
+                double w = fator == null ? g.peso[e] : g.peso[e] * fator[v];
+                if (!emS[v] && relaxa(u, v, w)) {
                     q.diminuirChave(v);
                 }
             }
