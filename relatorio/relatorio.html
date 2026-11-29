@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatório – Rotas migratórias da baleia-jubarte em um grafo oceânico</title>
+<style>
+  @page { size: A4; margin: 1.6cm 1.7cm; }
+  body { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 10pt; line-height: 1.25; }
+  h1 { font-size: 14pt; text-align: center; margin: 0 0 2pt 0; }
+  p.sub { text-align: center; margin: 0 0 6pt 0; font-size: 9.5pt; }
+  h2 { font-size: 11pt; margin: 8pt 0 3pt 0; }
+  p { margin: 0 0 4pt 0; text-align: justify; }
+  table { border-collapse: collapse; font-size: 8.5pt; margin: 3pt 0 5pt 0; }
+  th, td { border: 0.5pt solid #777; padding: 1pt 4pt; }
+  th { background: #e8e8e8; }
+  td.n { text-align: right; }
+  ul { margin: 0 0 4pt 0; padding-left: 16pt; }
+  li { margin: 0 0 1pt 0; }
+  .ref { font-size: 8.5pt; }
+  .ref p { margin: 0 0 2pt 0; text-align: left; }
+  .fig { text-align: center; font-size: 8.5pt; margin: 4pt 0; }
+</style>
+</head>
+<body>
+
+<h1>Rotas migratórias da baleia-jubarte em um grafo oceânico global</h1>
+<p class="sub">Projeto AV3 – Resolução de Problemas em Grafos · Linguagem: Java 21 · Equipe: ____________________</p>
+
+<h2>1. Descrição do problema</h2>
+<p>A baleia-jubarte (<i>Megaptera novaeangliae</i>) faz uma das migrações mais longas entre os mamíferos: passa o verão em áreas de
+alimentação de alta latitude e o inverno em áreas de reprodução tropicais. Telemetria por satélite e foto-identificação documentaram
+vários desses corredores, como Abrolhos (BA) – Geórgia do Sul/Sandwich do Sul e Península Antártica – Costa Rica. A pergunta do
+trabalho é: <b>qual é a menor rota marítima que uma jubarte pode fazer entre as áreas de reprodução e de alimentação documentadas,
+quanto essa rota é mais longa que a linha reta, e como as populações se ligam numa rede de corredores?</b> As distâncias
+obtidas são comparadas com as publicadas na literatura.</p>
+
+<h2>2. Modelagem do grafo</h2>
+<p>O grafo é <b>gerado pelo programa</b>. A superfície da Terra é dividida numa grade regular de 0,15° × 0,15° (2400 × 1200 = 2.880.000
+células). Uma máscara de terra é obtida rasterizando (varredura de linhas, regra par-ímpar) 42 polígonos simplificados de continentes
+e ilhas grandes, digitados no código; os mares Cáspio e Negro são "furados" como água. <b>Cada célula de oceano é um vértice</b> e
+<b>cada vértice liga-se às células de oceano vizinhas em 16 direções</b> (4 ortogonais, 4 diagonais e 8 em "salto de cavalo" 2×1).
+Os saltos de cavalo reduzem o erro de discretização do comprimento das rotas de até 8% (8 vizinhos) para cerca de 3%. Movimentos
+diagonais e de cavalo só são permitidos se as células atravessadas também forem oceano, para que nenhuma rota corte uma ponta de
+terra, e a grade é cilíndrica (a longitude −180° é vizinha de +180°). O <b>peso</b> de cada aresta é a distância de círculo máximo
+(haversine, R = 6371 km) entre os centros das células. O grafo é não orientado e, como no Cormen, guardado como orientado com
+(u,v) e (v,u), em listas de adjacências compactas (formato CSR: vetores <code>inicio</code>, <code>adj</code> e <code>peso</code>),
+o que cabe em cerca de 250 MB. Resultado: <b>|V| = 1.899.435 vértices e |E| = 15.081.118 arestas</b>, acima do mínimo exigido.</p>
+<p>Sobre esse grafo grande são posicionados 22 <b>sítios</b> (10 áreas de reprodução e 12 de alimentação) dos oceanos Atlântico, Pacífico e
+Austral, cada um ligado à célula de oceano mais próxima (deslocamento máximo de 11,5 km). Os 17 corredores documentados entre eles
+formam um segundo grafo, pequeno (22 vértices, 17 arestas), cujos pesos são as distâncias por mar calculadas no grafo grande.</p>
+
+<h2>3. Algoritmos utilizados (implementados do zero, seguindo os pseudocódigos do Cormen)</h2>
+<table>
+<tr><th>Algoritmo</th><th>Cormen</th><th>Uso no projeto</th><th>Tempo</th></tr>
+<tr><td>BFS</td><td>Seç. 20.2</td><td>Componentes conexas do grafo grande e distância em saltos</td><td>O(V+E)</td></tr>
+<tr><td>DFS / DFS-VISIT (pilha explícita)</td><td>Seç. 20.3</td><td>Detecção de ciclos (arestas de retorno), tempos d/f</td><td>O(V+E)</td></tr>
+<tr><td>Heap mínimo (MIN-HEAPIFY, EXTRACT-MIN, DECREASE-KEY, INSERT)</td><td>Cap. 6</td><td>Fila de prioridade mínima do Dijkstra</td><td>O(lg V) por operação</td></tr>
+<tr><td>DIJKSTRA + RELAX + INITIALIZE-SINGLE-SOURCE</td><td>Seç. 22.3</td><td>Rota mínima por mar a partir de cada sítio (22 execuções)</td><td>O((V+E) lg V)</td></tr>
+<tr><td>FLOYD-WARSHALL com matriz Π</td><td>Seç. 23.2</td><td>Caminhos mínimos entre todos os pares na rede de corredores; diâmetro</td><td>Θ(n³)</td></tr>
+<tr><td>TRANSITIVE-CLOSURE</td><td>Seç. 23.2</td><td>Grupos de sítios mutuamente alcançáveis (populações)</td><td>Θ(n³)</td></tr>
+<tr><td>IMPRIME-TODOS-PARES-CAMINHO-MIN / PRINT-PATH</td><td>Cap. 23 / Seç. 20.2</td><td>Reconstrução das rotas pelos predecessores</td><td>O(n)</td></tr>
+<tr><td>BELLMAN-FORD</td><td>Seç. 22.1</td><td>Verificação independente do Floyd-Warshall</td><td>O(VE)</td></tr>
+<tr><td colspan="4" style="border:none; font-size:8pt;">Tabela 1 – Algoritmos implementados e onde estão no livro.</td></tr>
+</table>
+<p>Nenhuma biblioteca de grafos é usada: só vetores nativos do Java. A DFS é iterativa porque, com quase dois milhões de vértices,
+a recursão do livro estouraria a pilha da JVM (a árvore de busca chegou a 974.808 níveis); a ordem de descoberta e os tempos são os
+mesmos da versão recursiva.</p>
+
+<h2>4. Resultados obtidos</h2>
+<p>A execução completa (construção, análises, 22 Dijkstras e Floyd-Warshall) leva cerca de 20 s num computador comum; cada Dijkstra
+sobre o grafo inteiro leva 0,7 a 0,8 s. A Tabela 2 responde à pergunta do trabalho e a Figura 1 mostra as rotas.</p>
+<table style="float:left; margin-right:8pt;">
+<tr><th>Corredor</th><th>Mar (km)</th><th>Reta (km)</th><th>Desvio</th><th>Fonte</th></tr>
+<tr><td>Abrolhos – Geórgia do Sul</td><td class="n">3.945</td><td class="n">3.937</td><td class="n">0,2%</td><td>[1,2]</td></tr>
+<tr><td>Abrolhos – Sandwich do Sul</td><td class="n">4.599</td><td class="n">4.550</td><td class="n">1,1%</td><td>[1,2]</td></tr>
+<tr><td>Abrolhos – Madagascar</td><td class="n">9.963</td><td class="n">9.336</td><td class="n">6,7%</td><td>[5]</td></tr>
+<tr><td>Pen. Antártica – Costa Rica</td><td class="n">8.331</td><td class="n">8.241</td><td class="n">1,1%</td><td>[6]</td></tr>
+<tr><td>Pen. Antártica – Equador</td><td class="n">7.256</td><td class="n">7.175</td><td class="n">1,1%</td><td>[3]</td></tr>
+<tr><td>Banco da Prata – Golfo do Maine</td><td class="n">2.480</td><td class="n">2.470</td><td class="n">0,4%</td><td>[4]</td></tr>
+<tr><td>Banco da Prata – Islândia</td><td class="n">6.375</td><td class="n">6.314</td><td class="n">1,0%</td><td>[4]</td></tr>
+<tr><td>Banco da Prata – Noruega</td><td class="n">7.913</td><td class="n">7.794</td><td class="n">1,5%</td><td>[4]</td></tr>
+<tr><td>Banco da Prata – Groenlândia</td><td class="n">5.269</td><td class="n">5.134</td><td class="n">2,6%</td><td>[4]</td></tr>
+<tr><td>Havaí – Sudeste do Alasca</td><td class="n">4.428</td><td class="n">4.411</td><td class="n">0,4%</td><td>[8]</td></tr>
+<tr><td>Havaí – Golfo do Alasca</td><td class="n">4.082</td><td class="n">4.048</td><td class="n">0,8%</td><td>[8]</td></tr>
+<tr><td>Havaí – Revillagigedo</td><td class="n">4.829</td><td class="n">4.791</td><td class="n">0,8%</td><td>[8]</td></tr>
+<tr><td>Revillagigedo – Golfo do Alasca</td><td class="n">5.391</td><td class="n">5.366</td><td class="n">0,5%</td><td>[8]</td></tr>
+<tr><td>Costa Rica – Califórnia</td><td class="n">5.233</td><td class="n">5.016</td><td class="n">4,3%</td><td>[7,10]</td></tr>
+<tr><td>Okinawa – Kamchatka</td><td class="n">4.745</td><td class="n">4.531</td><td class="n">4,7%</td><td>[8]</td></tr>
+<tr><td>Filipinas – Kamchatka</td><td class="n">5.790</td><td class="n">5.570</td><td class="n">3,9%</td><td>[8]</td></tr>
+<tr><td>Leste da Austrália – Antártica (Área V)</td><td class="n">4.554</td><td class="n">4.520</td><td class="n">0,7%</td><td>[9]</td></tr>
+<tr><td colspan="5" style="border:none; font-size:8pt;">Tabela 2 – Rota mínima por mar (Dijkstra) e distância em linha reta.</td></tr>
+</table>
+<p><b>Comparação com a literatura.</b> A rota mínima Península Antártica – Costa Rica no grafo tem <b>8.331 km</b>; Rasmussen et al. [6]
+relatam cerca de <b>8.300 km</b> para a mesma migração (diferença de 0,4%). Para Abrolhos – Madagascar, o grafo dá <b>9.963 km</b>
+contornando o cabo da Boa Esperança, coerente com a distância mínima "maior que 9.800 km" estimada por Stevick et al. [5]. Para
+Abrolhos – Sandwich do Sul (4.599 km), os 40 a 60 dias de viagem observados por Zerbini et al. [1] implicam 77 a 115 km/dia.</p>
+<p><b>Análise de graus.</b> Grau mínimo 0, máximo 16, médio 15,88. 97,36% dos vértices têm grau 16 (mar aberto); os 50.084 vértices
+com grau menor (2,64%) são exatamente a linha de costa e a borda do gelo antártico. A soma dos graus é 30.162.236 = 2|E|, como manda
+o lema do aperto de mãos.</p>
+<p><b>Componentes conexas (BFS).</b> Há 4 componentes: o oceano global (1.895.477 vértices, 99,79%), o mar Negro (2.055), o mar Cáspio
+(1.902) e um vértice isolado no golfo de Suez, artefato da resolução. Todos os 22 sítios estão na componente principal, isto é, todo
+par de sítios tem rota marítima.</p>
+<p><b>Ciclos (DFS).</b> A DFS encontrou 13.181.687 arestas de retorno, exatamente o número ciclomático |E| − |V| + c
+= 15.081.118 − 1.899.435 + 4. Logo o grafo tem ciclos (por exemplo, o anel de 2400 células em torno do polo Norte), o que é
+esperado numa grade: há muitas rotas alternativas entre dois pontos do oceano.</p>
+
+<div class="fig" style="clear:both;"><img src="../resultados/mapa_rotas.png" style="width:17cm;"><br>
+Figura 1 – Grafo oceânico (projeção equirretangular) e rotas mínimas dos 17 corredores. Laranja: reprodução; azul: alimentação.</div>
+
+<p><b>Rede de corredores (Floyd-Warshall e fecho transitivo).</b> O fecho transitivo separa os 22 sítios em <b>6 grupos</b>, que
+correspondem às grandes regiões populacionais descritas pela NOAA e pela IWC [10]: Atlântico Sul ocidental (Abrolhos, Geórgia do Sul, Sandwich do
+Sul, Madagascar), Pacífico Sudeste (Pen. Antártica, Equador, Costa Rica, Califórnia), Atlântico Norte (Banco da Prata e quatro áreas de
+alimentação), Pacífico Norte central/oriental (Havaí, México, Alasca), Pacífico Norte ocidental (Okinawa, Filipinas, Kamchatka) e
+Austrália–Antártica. O <b>diâmetro</b> da rede é de <b>20.820 km</b>: Equador → Pen. Antártica → Costa Rica → Califórnia, ligando
+pela Costa Rica as populações dos dois hemisférios, que a usam em estações opostas. As 22 execuções de Bellman-Ford deram exatamente as
+mesmas distâncias do Floyd-Warshall (diferença 0,000000 km) e nenhum ciclo negativo.</p>
+
+<h2>5. Interpretação das análises</h2>
+<ul>
+<li><b>As jubartes migram quase em linha reta.</b> Em 12 dos 17 corredores a rota mínima por mar é no máximo 1,5% mais longa que o
+círculo máximo: só a terra obriga desvios grandes (Abrolhos – Madagascar, 6,7%, pelo cabo da Boa Esperança; Costa Rica – Califórnia e
+Okinawa/Filipinas – Kamchatka, cerca de 4%, contornando México e Japão). Isso é coerente com Horton et al. [11], que mediram trajetos
+de rumo quase constante em mar aberto, e explica por que a rota mínima do grafo reproduz a distância de 8.300 km de [6].</li>
+<li><b>A distância não é o que decide o destino.</b> Em 3 das 9 áreas de reprodução com destino documentado, a área de alimentação mais próxima por mar não é
+a documentada: Havaí e Revillagigedo ficam mais perto da Califórnia, mas suas baleias vão ao Alasca; Equador fica mais perto da
+Califórnia, mas suas baleias vão à Antártica. Os destinos seguem a população (fidelidade materna) e o hemisfério, não a menor
+distância.</li>
+<li><b>Limitações.</b> A costa é simplificada (precisão de 0,5° a 1°) e estreitos com menos de ~20 km não são representados com
+fidelidade (por isso o vértice isolado em Suez e o mar Negro separado). As distâncias são <i>mínimas</i>: a trajetória real de uma
+baleia é sempre maior. As coordenadas dos sítios são o centro aproximado das áreas descritas nas fontes.</li>
+</ul>
+
+<h2>Fontes dos dados</h2>
+<div class="ref">
+<p>[1] Zerbini, A. N. et al. (2006). Satellite-monitored movements of humpback whales <i>Megaptera novaeangliae</i> in the Southwest Atlantic Ocean. <i>Marine Ecology Progress Series</i> 313:295–304. doi:10.3354/meps313295</p>
+<p>[2] Zerbini, A. N. et al. (2011). Migration and summer destinations of humpback whales (<i>Megaptera novaeangliae</i>) in the western South Atlantic Ocean. <i>Journal of Cetacean Research and Management</i> (Special Issue 3), International Whaling Commission.</p>
+<p>[3] Stevick, P. T. et al. (2004). Migrations of individually identified humpback whales between the Antarctic Peninsula and South America. <i>Journal of Cetacean Research and Management</i> 6(2), International Whaling Commission.</p>
+<p>[4] Stevick, P. T. et al. (2003). Segregation of migration by feeding ground origin in North Atlantic humpback whales (<i>Megaptera novaeangliae</i>). <i>Journal of Zoology</i> 259:231–237.</p>
+<p>[5] Stevick, P. T. et al. (2011). A quarter of a world away: female humpback whale moves 10 000 km between breeding areas. <i>Biology Letters</i> 7(2):299–302. doi:10.1098/rsbl.2010.0717</p>
+<p>[6] Rasmussen, K. et al. (2007). Southern Hemisphere humpback whales wintering off Central America: insights from water temperature into the longest mammalian migration. <i>Biology Letters</i> 3(3):302–305. doi:10.1098/rsbl.2007.0067</p>
+<p>[7] Calambokidis, J. et al. (2000). Migratory destinations of humpback whales that feed off California, Oregon and Washington. <i>Marine Ecology Progress Series</i> 192:295–304.</p>
+<p>[8] Calambokidis, J. et al. (2008). <i>SPLASH: Structure of Populations, Levels of Abundance and Status of Humpback Whales in the North Pacific</i>. Relatório final, Cascadia Research para o U.S. Department of Commerce (NOAA).</p>
+<p>[9] Andrews-Goff, V. et al. (2018). Humpback whale migrations to Antarctic summer foraging grounds through the southwest Pacific Ocean. <i>Scientific Reports</i> 8:12333. doi:10.1038/s41598-018-30748-4</p>
+<p>[10] NOAA/NMFS (2016). Identification of 14 Distinct Population Segments of the Humpback Whale and Revision of Species-Wide Listing; Final Rule. <i>Federal Register</i> 81 FR 62259, 8 set. 2016.</p>
+<p>[11] Horton, T. W. et al. (2011). Straight as an arrow: humpback whales swim constant course tracks during long-distance migration. <i>Biology Letters</i> 7:674–679. doi:10.1098/rsbl.2011.0279</p>
+<p>[12] Cormen, T. H.; Leiserson, C. E.; Rivest, R. L.; Stein, C. <i>Algoritmos: Teoria e Prática</i>, 4ª ed. Rio de Janeiro: GEN LTC, 2024 (Caps. 6, 20, 22 e 23).</p>
+</div>
+</body>
+</html>
