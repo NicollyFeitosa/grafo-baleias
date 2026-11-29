@@ -5,27 +5,17 @@ import java.util.Arrays;
 /**
  * Máscara terra/mar usada para gerar o grafo oceânico.
  *
- * Os continentes e as ilhas maiores são descritos por polígonos simplificados
- * (pares longitude, latitude em graus), digitados a partir de cartas náuticas
- * de baixa resolução. A precisão é da ordem de 0,5 a 1 grau: suficiente para
- * que as rotas contornem continentes (cabo da Boa Esperança, cabo Horn,
- * passagem de Drake), mas não para estreitos com poucos quilômetros de largura.
- *
- * Mares interiores que não se comunicam com o oceano na escala da grade
- * (Cáspio, Negro) são "furados" nos polígonos de terra com polígonos de água,
- * e aparecem como componentes isolados na análise de componentes conexos.
- *
- * O preenchimento de cada polígono é feito por varredura de linhas
- * (scanline, regra par-ímpar), linha a linha da grade.
+ * Continentes e ilhas maiores são polígonos simplificados (precisão de 0,5 a
+ * 1 grau): suficiente para as rotas contornarem os continentes, mas não para
+ * estreitos muito estreitos. Os mares Cáspio e Negro viram água isolada e
+ * aparecem como componentes separadas na análise de componentes conexas.
  */
 public final class MascaraTerrestre {
 
     private MascaraTerrestre() {
     }
 
-    // ------------------------------------------------------------------
-    // Polígonos de terra (lon, lat, lon, lat, ...)
-    // ------------------------------------------------------------------
+    // Polígonos de terra: pares (lon, lat) em graus.
 
     static final double[] AMERICA_DO_NORTE = {
         -168.0, 65.6, -166.0, 68.9, -163.0, 70.3, -156.8, 71.3, -150.0, 70.5,
@@ -389,9 +379,7 @@ public final class MascaraTerrestre {
         TERRA_NOVA, SVALBARD, NOVAIA_ZEMLIA
     };
 
-    // ------------------------------------------------------------------
-    // Polígonos de água "furados" dentro da Eurásia
-    // ------------------------------------------------------------------
+    // Mares interiores, recortados de volta como água dentro da Eurásia.
 
     static final double[] MAR_CASPIO = {
         47.0, 44.5, 47.5, 45.5, 50.0, 46.8, 53.0, 47.0, 53.0, 45.5,
@@ -408,13 +396,7 @@ public final class MascaraTerrestre {
 
     static final double[][] AGUAS_INTERIORES = { MAR_CASPIO, MAR_NEGRO };
 
-    /**
-     * Gera a máscara de terra para uma grade regular de nx por ny células.
-     * A célula (ix, iy) tem centro em lon = -180 + (ix + 0,5) * res e
-     * lat = 90 - (iy + 0,5) * res.
-     *
-     * @return vetor com nx*ny posições; true indica terra.
-     */
+    /** Devolve um vetor de nx*ny células em que true indica terra. */
     public static boolean[] gerar(int nx, int ny, double res) {
         boolean[] terra = new boolean[nx * ny];
         for (double[] p : TERRAS) {

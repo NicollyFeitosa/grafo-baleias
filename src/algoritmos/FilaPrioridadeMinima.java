@@ -1,23 +1,17 @@
 package algoritmos;
 
 /**
- * Fila de prioridade mínima implementada com heap binário mínimo, seguindo o
- * Capítulo 6 do Cormen (HEAP-MINIMUM, MIN-HEAPIFY, HEAP-EXTRACT-MIN,
- * HEAP-DECREASE-KEY e MIN-HEAP-INSERT).
+ * Fila de prioridade mínima com heap binário (Cormen, Capítulo 6).
  *
- * Os elementos são vértices 0..n-1 e a chave de cada vértice fica no vetor
- * {@code chave}, compartilhado com o algoritmo que usa a fila (no Dijkstra,
- * chave = v.d). O vetor {@code posicao} guarda o índice de cada vértice dentro
- * do heap, o que permite o DECREASE-KEY em O(lg n), como pede o livro
- * ("cada elemento do heap guarda um identificador para o objeto da aplicação").
- *
- * O heap usa índices de 1 a tamanho, como no livro:
- * PARENT(i) = i/2, LEFT(i) = 2i, RIGHT(i) = 2i + 1.
+ * Os elementos são vértices 0..n-1 e as chaves ficam no vetor {@code chave},
+ * compartilhado com o Dijkstra (chave = d). O vetor {@code posicao} guarda onde
+ * cada vértice está no heap, permitindo o DECREASE-KEY em O(lg n).
+ * O heap usa índices de 1 a tamanho, como no livro.
  */
 public final class FilaPrioridadeMinima {
 
-    private final int[] heap;      // heap[1..tamanho] = vértices
-    private final int[] posicao;   // posicao[v] = índice de v no heap (0 se fora)
+    private final int[] heap;
+    private final int[] posicao;
     private final double[] chave;
     private int tamanho;
 
@@ -32,20 +26,16 @@ public final class FilaPrioridadeMinima {
         return tamanho == 0;
     }
 
-    public boolean contem(int v) {
-        return posicao[v] != 0;
-    }
-
     private static int pai(int i) {
-        return i >> 1;
+        return i / 2;
     }
 
     private static int esquerdo(int i) {
-        return i << 1;
+        return 2 * i;
     }
 
     private static int direito(int i) {
-        return (i << 1) + 1;
+        return 2 * i + 1;
     }
 
     private void troca(int i, int j) {
@@ -57,7 +47,6 @@ public final class FilaPrioridadeMinima {
         posicao[a] = j;
     }
 
-    /** MIN-HEAPIFY(A, i) — versão iterativa da recursão de cauda do livro. */
     private void minHeapify(int i) {
         while (true) {
             int l = esquerdo(i);
@@ -77,10 +66,9 @@ public final class FilaPrioridadeMinima {
         }
     }
 
-    /** HEAP-EXTRACT-MIN(A). */
     public int extrairMinimo() {
         if (tamanho < 1) {
-            throw new IllegalStateException("heap underflow");
+            throw new IllegalStateException("heap vazio");
         }
         int min = heap[1];
         heap[1] = heap[tamanho];
@@ -93,10 +81,7 @@ public final class FilaPrioridadeMinima {
         return min;
     }
 
-    /**
-     * HEAP-DECREASE-KEY(A, x, k): a nova chave já foi gravada em chave[v]
-     * pelo chamador (RELAX); aqui o vértice sobe até a posição correta.
-     */
+    /** Chamado depois que chave[v] diminuiu: sobe v até a posição correta. */
     public void diminuirChave(int v) {
         int i = posicao[v];
         while (i > 1 && chave[heap[pai(i)]] > chave[heap[i]]) {
@@ -105,7 +90,6 @@ public final class FilaPrioridadeMinima {
         }
     }
 
-    /** MIN-HEAP-INSERT(A, x, n): insere v com a chave chave[v]. */
     public void inserir(int v) {
         tamanho++;
         heap[tamanho] = v;

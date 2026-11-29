@@ -3,22 +3,15 @@ package grafo;
 /**
  * Grafo oceânico global G = (V, E).
  *
- * Modelagem:
- * - A superfície da Terra é dividida numa grade regular de res x res graus.
- * - Cada célula de oceano é um vértice; células de terra não entram no grafo.
- * - Cada vértice liga-se às células de oceano vizinhas numa vizinhança de 16
- *   direções: 4 ortogonais, 4 diagonais e 8 "saltos de cavalo" (2x1). Os
- *   saltos de cavalo reduzem o erro de discretização do comprimento das rotas
- *   (de até 8% com 8 vizinhos para cerca de 3%).
- * - Um movimento diagonal ou de cavalo só é permitido se as células que ele
- *   "atravessa" também forem oceano; assim nenhuma rota corta uma ponta de terra.
- * - A grade é cilíndrica: a longitude -180 é vizinha da longitude +180.
- * - O peso w(u, v) é a distância de círculo máximo (haversine) em km entre os
- *   centros das células.
+ * - A Terra é dividida numa grade de res x res graus; cada célula de oceano
+ *   é um vértice (células de terra ficam fora do grafo).
+ * - Cada vértice liga-se aos vizinhos de oceano em 16 direções: 4 ortogonais,
+ *   4 diagonais e 8 "saltos de cavalo" (2x1), que deixam as rotas mais
+ *   próximas de uma linha reta. Um salto só vale se não atravessar terra.
+ * - A longitude -180 é vizinha da +180.
+ * - O peso de cada aresta é a distância em km entre os centros das células.
  *
- * O grafo é não orientado e, como no Cormen (Cap. 20), é representado como um
- * grafo orientado com as duas arestas (u, v) e (v, u). As listas de adjacências
- * ficam em vetores compactos (formato CSR): os vizinhos de u são
+ * Listas de adjacências em vetores compactos (CSR): os vizinhos de u são
  * adj[inicio[u]] ... adj[inicio[u + 1] - 1], com pesos em peso[...].
  */
 public final class GrafoOceanico {
@@ -36,9 +29,9 @@ public final class GrafoOceanico {
     public final int ny;
     /** Número de vértices |V|. */
     public final int n;
-    /** Vetor de células -> vértice (-1 para terra). */
+    /** Célula -> vértice (-1 para terra). */
     public final int[] verticeDaCelula;
-    /** Vetor de vértice -> célula (iy * nx + ix). */
+    /** Vértice -> célula (iy * nx + ix). */
     public final int[] celulaDoVertice;
     public final int[] inicio;
     public final int[] adj;
@@ -52,7 +45,7 @@ public final class GrafoOceanico {
         this.ny = (int) Math.round(180.0 / res);
         boolean[] terra = MascaraTerrestre.gerar(nx, ny, res);
 
-        // 1) Numerar os vértices (células de oceano).
+        // Numera as células de oceano como vértices.
         verticeDaCelula = new int[nx * ny];
         int cont = 0;
         int ct = 0;
@@ -73,7 +66,7 @@ public final class GrafoOceanico {
             }
         }
 
-        // 2) Contar os graus para dimensionar os vetores CSR.
+        // Conta os graus para dimensionar os vetores.
         inicio = new int[n + 1];
         for (int u = 0; u < n; u++) {
             int c = celulaDoVertice[u];
@@ -88,7 +81,7 @@ public final class GrafoOceanico {
             inicio[u + 1] = inicio[u] + grau;
         }
 
-        // 3) Preencher as listas de adjacências e os pesos.
+        // Preenche as listas de adjacências e os pesos.
         adj = new int[inicio[n]];
         peso = new float[inicio[n]];
         for (int u = 0; u < n; u++) {

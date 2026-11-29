@@ -1,19 +1,9 @@
 package dados;
 
 /**
- * Zonas de risco documentado para a baleia-jubarte ao longo das rotas.
- *
- * Cada zona é um retângulo de latitude/longitude que delimita, de forma
- * aproximada, a região descrita na fonte. Siglas das fontes (referências
- * completas no README.txt e no relatório):
- *  [ROC17] Rockwood, Calambokidis & Jahncke 2017, PLoS ONE 12(8):e0183052
- *  [NOAA-UME] NOAA Fisheries, Humpback Whale Unusual Mortality Event along
- *             the Atlantic Coast (2016 em diante)
- *  [NEI09] Neilson et al. 2009, Journal of Biogeography 36(3):452-464
- *  [FEL11] Félix et al. 2011, J. Cetacean Res. Manage. (IWC)
- *  [GUZ13] Guzman et al. 2013, Marine Mammal Science 29(4):629-642
- *  [WEI17] Weinstein et al. 2017, Biological Conservation 210:184-191
- *  [BOR17] Bortolotto et al. 2017, Mar. Ecol. Prog. Ser. 585:213-227
+ * Zonas de risco documentado para a baleia-jubarte. Cada zona é um retângulo
+ * de latitude/longitude que delimita a região descrita na fonte (siglas das
+ * fontes no README.txt).
  */
 public final class ZonasDeRisco {
 

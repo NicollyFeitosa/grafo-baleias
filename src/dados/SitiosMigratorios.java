@@ -1,29 +1,15 @@
 package dados;
 
 /**
- * Áreas de reprodução e de alimentação da baleia-jubarte (Megaptera
- * novaeangliae) e os corredores migratórios documentados entre elas.
- *
- * As coordenadas são aproximadas (centro da área citada na fonte); o
- * programa as associa à célula de oceano mais próxima da grade.
- * As siglas das fontes estão no README.txt e no relatório:
- *  [ZER06] Zerbini et al. 2006, Mar. Ecol. Prog. Ser. 313:295-304
- *  [ZER11] Zerbini et al. 2011, J. Cetacean Res. Manage. (Special Issue 3)
- *  [STE04] Stevick et al. 2004, J. Cetacean Res. Manage. 6(2)
- *  [STE03] Stevick et al. 2003, J. Zoology 259:231-237
- *  [STE11] Stevick et al. 2011, Biology Letters 7:299-302
- *  [RAS07] Rasmussen et al. 2007, Biology Letters 3:302-305
- *  [CAL00] Calambokidis et al. 2000, Mar. Ecol. Prog. Ser. 192:295-304
- *  [CAL08] Calambokidis et al. 2008, relatório final SPLASH (Cascadia/NOAA)
- *  [AND18] Andrews-Goff et al. 2018, Scientific Reports 8:12333
- *  [NOAA16] NOAA/NMFS 2016, 81 FR 62259 (14 segmentos populacionais distintos)
+ * Áreas de reprodução e de alimentação da baleia-jubarte e os corredores
+ * migratórios documentados entre elas. As coordenadas são aproximadas (centro
+ * da área citada na fonte); as siglas das fontes estão no README.txt.
  */
 public final class SitiosMigratorios {
 
     private SitiosMigratorios() {
     }
 
-    /** Tipo de área. */
     public static final boolean REPRODUCAO = true;
     public static final boolean ALIMENTACAO = false;
 
