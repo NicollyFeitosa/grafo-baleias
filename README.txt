@@ -1,4 +1,3 @@
-```markdown
 # 🐋 PROJETO AV3 - RESOLUÇÃO DE PROBLEMAS EM GRAFOS
 ### Rotas migratórias da baleia-jubarte
 
@@ -44,40 +43,29 @@ Abra o terminal na pasta do projeto (a mesma deste README).
 ### Linux / macOS (jeito mais fácil)
 ```bash
 ./executar.sh
-
 ```
 
 ### Ou manualmente, em qualquer sistema
 
 1. **Compilar:**
-```bash
-javac -encoding UTF-8 -d out $(find src -name "*.java")
-
-```
-
-
-*No Windows (PowerShell):*
-```powershell
-javac -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
-
-```
-
+   ```bash
+   javac -encoding UTF-8 -d out $(find src -name "*.java")
+   ```
+   *No Windows (PowerShell):*
+   ```powershell
+   javac -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+   ```
 
 2. **Executar:**
-```bash
-java -Xmx4g -cp out Main
-
-```
-
-
+   ```bash
+   java -Xmx4g -cp out Main
+   ```
 
 > ⏱️ A execução leva cerca de **30 segundos**.
 
 Opcionalmente, dá para mudar o tamanho dos quadradinhos (em graus) e a pasta onde os arquivos são salvos:
-
 ```bash
 java -Xmx4g -cp out Main 0.15 resultados
-
 ```
 
 ---
@@ -102,7 +90,7 @@ A saída é dividida em **10 seções**:
 ## 📂 ARQUIVOS GERADOS (`pasta resultados/`)
 
 | Arquivo | Descrição |
-| --- | --- |
+| :--- | :--- |
 | `mapa_rotas.png` | Mapa com as rotas (**vermelho** = menor rota, **verde** = rota de menor risco, **laranja** = zonas de risco) |
 | `rotas_corredores.csv` | Coordenadas de cada rota |
 | `distancias_maritimas_km.csv` | Distância pelo mar entre todas as áreas |
@@ -133,7 +121,6 @@ A saída é dividida em **10 seções**:
 │       └── MapaRotas.java                   # desenho do mapa PNG
 └── relatorio/
     └── relatorio.pdf                        # relatório do projeto
-
 ```
 
 ---
@@ -141,7 +128,6 @@ A saída é dividida em **10 seções**:
 ## 📚 FONTES DOS DADOS
 
 ### Rotas migratórias
-
 * **[ZER06]** Zerbini et al. 2006. *Marine Ecology Progress Series* 313:295-304.
 * **[ZER11]** Zerbini et al. 2011. *J. Cetacean Res. Manage.*, Special Issue 3 (IWC).
 * **[STE04]** Stevick et al. 2004. *J. Cetacean Res. Manage.* 6(2) (IWC).
@@ -154,7 +140,6 @@ A saída é dividida em **10 seções**:
 * **[NOAA16]** NOAA/NMFS 2016. *Federal Register* 81 FR 62259.
 
 ### Zonas de risco
-
 * **[ROC17]** Rockwood, Calambokidis & Jahncke 2017. *PLoS ONE* 12(8):e0183052.
 * **[NOAA-UME]** NOAA Fisheries. *Humpback Whale Unusual Mortality Event, Atlantic Coast (2016-)*.
 * **[NEI09]** Neilson et al. 2009. *Journal of Biogeography* 36(3):452-464.
@@ -162,7 +147,3 @@ A saída é dividida em **10 seções**:
 * **[GUZ13]** Guzman et al. 2013. *Marine Mammal Science* 29(4):629-642.
 * **[WEI17]** Weinstein et al. 2017. *Biological Conservation* 210:184-191.
 * **[BOR17]** Bortolotto et al. 2017. *Marine Ecology Progress Series* 585:213-227.
-
-```
-
-```
