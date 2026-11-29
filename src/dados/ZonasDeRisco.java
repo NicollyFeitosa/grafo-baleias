@@ -9,8 +9,6 @@ package dados;
  *  [ROC17] Rockwood, Calambokidis & Jahncke 2017, PLoS ONE 12(8):e0183052
  *  [NOAA-UME] NOAA Fisheries, Humpback Whale Unusual Mortality Event along
  *             the Atlantic Coast (2016 em diante)
- *  [ROB] Robbins, J. (Center for Coastal Studies), relatórios de cicatrizes
- *        de emaranhamento no Golfo do Maine para o NMFS (2009–2012)
  *  [NEI09] Neilson et al. 2009, Journal of Biogeography 36(3):452-464
  *  [FEL11] Félix et al. 2011, J. Cetacean Res. Manage. (IWC)
  *  [GUZ13] Guzman et al. 2013, Marine Mammal Science 29(4):629-642
@@ -53,7 +51,7 @@ public final class ZonasDeRisco {
         new Zona("Z1", "Costa da Califórnia (centro e sul)",
                 "colisão com navios", "ROC17", 32.0, 38.5, -124.5, -117.0),
         new Zona("Z2", "Costa leste dos EUA (Virgínia ao Golfo do Maine)",
-                "colisão com navios e emaranhamento em redes", "NOAA-UME, ROB", 36.5, 44.5, -76.5, -66.0),
+                "colisão com navios e emaranhamento em redes", "NOAA-UME", 36.5, 44.5, -76.5, -66.0),
         new Zona("Z3", "Sudeste do Alasca",
                 "emaranhamento em artes de pesca", "NEI09", 56.0, 59.5, -138.0, -133.0),
         new Zona("Z4", "Costa do Equador",

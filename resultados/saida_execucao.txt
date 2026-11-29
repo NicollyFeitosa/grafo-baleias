@@ -88,32 +88,32 @@ Todos os sítios estão na mesma componente (oceano global conectado): sim
 ==============================================================================
 6. CAMINHOS MÍNIMOS NO GRAFO GRANDE (DIJKSTRA, UMA VEZ POR SÍTIO)
 ==============================================================================
-  Dijkstra a partir de ABR: 1.895.477 vértices alcançados em 0,75 s
-  Dijkstra a partir de GSU: 1.895.477 vértices alcançados em 0,75 s
+  Dijkstra a partir de ABR: 1.895.477 vértices alcançados em 0,77 s
+  Dijkstra a partir de GSU: 1.895.477 vértices alcançados em 0,76 s
   Dijkstra a partir de SSA: 1.895.477 vértices alcançados em 0,76 s
-  Dijkstra a partir de MAD: 1.895.477 vértices alcançados em 0,77 s
+  Dijkstra a partir de MAD: 1.895.477 vértices alcançados em 0,82 s
   Dijkstra a partir de PAN: 1.895.477 vértices alcançados em 0,77 s
-  Dijkstra a partir de CRI: 1.895.477 vértices alcançados em 0,79 s
-  Dijkstra a partir de EQU: 1.895.477 vértices alcançados em 0,78 s
-  Dijkstra a partir de PRA: 1.895.477 vértices alcançados em 0,74 s
-  Dijkstra a partir de GMA: 1.895.477 vértices alcançados em 0,75 s
-  Dijkstra a partir de ISL: 1.895.477 vértices alcançados em 0,72 s
-  Dijkstra a partir de NOR: 1.895.477 vértices alcançados em 0,73 s
-  Dijkstra a partir de GRO: 1.895.477 vértices alcançados em 0,72 s
-  Dijkstra a partir de HAV: 1.895.477 vértices alcançados em 0,75 s
-  Dijkstra a partir de SAK: 1.895.477 vértices alcançados em 0,71 s
+  Dijkstra a partir de CRI: 1.895.477 vértices alcançados em 0,81 s
+  Dijkstra a partir de EQU: 1.895.477 vértices alcançados em 0,81 s
+  Dijkstra a partir de PRA: 1.895.477 vértices alcançados em 0,76 s
+  Dijkstra a partir de GMA: 1.895.477 vértices alcançados em 0,76 s
+  Dijkstra a partir de ISL: 1.895.477 vértices alcançados em 0,71 s
+  Dijkstra a partir de NOR: 1.895.477 vértices alcançados em 0,71 s
+  Dijkstra a partir de GRO: 1.895.477 vértices alcançados em 0,75 s
+  Dijkstra a partir de HAV: 1.895.477 vértices alcançados em 0,78 s
+  Dijkstra a partir de SAK: 1.895.477 vértices alcançados em 0,73 s
   Dijkstra a partir de GAK: 1.895.477 vértices alcançados em 0,75 s
-  Dijkstra a partir de REV: 1.895.477 vértices alcançados em 0,76 s
-  Dijkstra a partir de CAL: 1.895.477 vértices alcançados em 0,76 s
-  Dijkstra a partir de OKI: 1.895.477 vértices alcançados em 0,75 s
-  Dijkstra a partir de FIL: 1.895.477 vértices alcançados em 0,76 s
-  Dijkstra a partir de KAM: 1.895.477 vértices alcançados em 0,72 s
-  Dijkstra a partir de AUS: 1.895.477 vértices alcançados em 0,78 s
-  Dijkstra a partir de ANV: 1.895.477 vértices alcançados em 0,72 s
-(tempo: 16,50 s)
+  Dijkstra a partir de REV: 1.895.477 vértices alcançados em 0,79 s
+  Dijkstra a partir de CAL: 1.895.477 vértices alcançados em 0,79 s
+  Dijkstra a partir de OKI: 1.895.477 vértices alcançados em 0,77 s
+  Dijkstra a partir de FIL: 1.895.477 vértices alcançados em 0,78 s
+  Dijkstra a partir de KAM: 1.895.477 vértices alcançados em 0,73 s
+  Dijkstra a partir de AUS: 1.895.477 vértices alcançados em 0,77 s
+  Dijkstra a partir de ANV: 1.895.477 vértices alcançados em 0,76 s
+(tempo: 16,85 s)
 
 ==============================================================================
-7. RESPOSTA AO PROBLEMA: ROTAS DOS CORREDORES DOCUMENTADOS
+7. RESPOSTA AO PROBLEMA: MENOR ROTA MARÍTIMA DE CADA CORREDOR DOCUMENTADO
 ==============================================================================
 Corredor        Mar (km)    Reta (km)   Desvio   Fonte
 ABR – GSU          3.945        3.937     0,2%   ZER06, ZER11
@@ -153,7 +153,41 @@ Comparação com distâncias publicadas:
   AUS  mais próxima: ANV  ( 4.554 km)   documentada(s): ANV
 
 ==============================================================================
-8. REDE DE CORREDORES: FLOYD-WARSHALL E FECHO TRANSITIVO
+8. RESPOSTA AO PROBLEMA: CORREDORES QUE PASSAM POR ZONAS DE RISCO
+==============================================================================
+Zonas de risco documentado (vértices do grafo dentro de cada uma):
+  Z1 Costa da Califórnia (centro e sul)               colisão com navios                              1.239 vért.  [ROC17]
+  Z2 Costa leste dos EUA (Virgínia ao Golfo do Maine) colisão com navios e emaranhamento em redes     2.383 vért.  [NOAA-UME]
+  Z3 Sudeste do Alasca                                emaranhamento em artes de pesca                   367 vért.  [NEI09]
+  Z4 Costa do Equador                                 emaranhamento em redes de emalhe artesanais       222 vért.  [FEL11]
+  Z5 Golfo do Panamá                                  colisão com navios (acesso ao canal)              195 vért.  [GUZ13]
+  Z6 Península Antártica (oeste)                      sobreposição com a pesca industrial de krill    2.349 vért.  [WEI17]
+  Z7 Banco dos Abrolhos e costa BA/ES                 ruído sísmico e exploração de petróleo e gás      794 vért.  [BOR17]
+
+Rota mínima x rota de menor risco (Dijkstra com peso x10 dentro das zonas):
+Corredor      Rota km  Risco km  Risco%  Zonas     |   Alt. km  Risco km Extra km
+ABR – GSU       3.945       317    8,0%  Z7        |     4.140       174      195
+ABR – SSA       4.599       317    6,9%  Z7        |     4.758       174      159
+ABR – MAD       9.963       215    2,2%  Z7        |     9.987       174       24
+PAN – CRI       8.331       109    1,3%  Z6        |     8.352        36       21
+PAN – EQU       7.256       359    5,0%  Z4,Z6     |     7.309        69       53
+PRA – GMA       2.480       695   28,0%  Z2        |     2.785       246      305
+PRA – ISL       6.375         0    0,0%  -         |     6.375         0        0
+PRA – NOR       7.913         0    0,0%  -         |     7.913         0        0
+PRA – GRO       5.269         0    0,0%  -         |     5.269         0        0
+HAV – SAK       4.428       209    4,7%  Z3        |     4.486        99       57
+HAV – GAK       4.082         0    0,0%  -         |     4.082         0        0
+HAV – REV       4.829         0    0,0%  -         |     4.829         0        0
+REV – GAK       5.391       905   16,8%  Z1        |     5.452         0       62
+CRI – CAL       5.233       664   12,7%  Z1        |     5.754       201      521
+OKI – KAM       4.745         0    0,0%  -         |     4.745         0        0
+FIL – KAM       5.790         0    0,0%  -         |     5.790         0        0
+AUS – ANV       4.554         0    0,0%  -         |     4.554         0        0
+9 de 17 corredores atravessam pelo menos uma zona de risco.
+Obs.: quando o próprio sítio fica dentro de uma zona, parte do risco é inevitável.
+
+==============================================================================
+9. REDE DE CORREDORES: FLOYD-WARSHALL E FECHO TRANSITIVO
 ==============================================================================
   Grupo 1: ABR, GSU, SSA, MAD
   Grupo 2: PAN, CRI, EQU, CAL
@@ -172,10 +206,10 @@ Exemplos de IMPRIME-TODOS-PARES-CAMINHO-MIN:
 Verificação com Bellman-Ford (22 execuções): diferença máxima = 0,000000 km; ciclo negativo: não
 
 ==============================================================================
-9. ARQUIVOS GERADOS
+10. ARQUIVOS GERADOS
 ==============================================================================
-  resultados/mapa_rotas.png  (mapa das rotas mínimas dos corredores)
+  resultados/mapa_rotas.png  (mapa das rotas mínimas, rotas de menor risco e zonas de risco)
   resultados/rotas_corredores.csv  (coordenadas de cada rota)
   resultados/distancias_maritimas_km.csv  (matriz de distâncias por mar entre os sítios)
 
-Tempo total: 19,9 s
+Tempo total: 27,3 s
