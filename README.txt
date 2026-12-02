@@ -82,6 +82,27 @@ A saída é dividida em 10 seções:
   10. Arquivos gerados
 
 
+PRINCIPAIS CONCLUSÕES
+---------------------
+  - O oceano global vira um grafo quase regular: 97% dos vértices têm grau
+    16 (mar aberto) e 99,8% estão numa única componente. Mar Negro e Mar
+    Cáspio aparecem isolados.
+  - As menores rotas pelo mar ficam só 0,2% a 6,7% maiores que a linha reta
+    e batem com as distâncias publicadas (ex.: Península Antártica - Costa
+    Rica: 8.331 km no grafo contra ~8.300 km medidos por cientistas).
+  - A baleia nem sempre vai para a área de alimentação mais próxima
+    (ex.: as do Havaí vão para o Alasca, não para a Califórnia).
+  - 9 dos 17 corredores passam por zonas de risco. O pior é Banco da Prata -
+    Golfo do Maine, com 28% da rota em área de risco.
+  - Pequenos desvios já ajudam muito: a rota Revillagigedo - Golfo do Alasca
+    elimina todo o trecho em risco andando só 62 km a mais.
+  - Os corredores documentados formam 6 grupos separados, um por população
+    de jubartes; não há rota documentada entre populações diferentes.
+
+  Análise completa: resultados/conclusoes_sobre_resultados.md
+  Glossário dos termos usados: glossario.md
+
+
 ARQUIVOS GERADOS (pasta resultados/)
 ------------------------------------
   mapa_rotas.png               mapa com as rotas (vermelho = menor rota,
@@ -89,6 +110,7 @@ ARQUIVOS GERADOS (pasta resultados/)
   rotas_corredores.csv         coordenadas de cada rota
   distancias_maritimas_km.csv  distância pelo mar entre todas as áreas
   saida_execucao.txt           cópia do que aparece na tela (gerada pelo executar.sh)
+  conclusoes_sobre_resultados.md  interpretação dos resultados, por seção
 
 
 ORGANIZAÇÃO DO CÓDIGO
