@@ -27,7 +27,6 @@ public final class GrafoOceanico {
     public final double res;
     public final int nx;
     public final int ny;
-    /** Número de vértices |V|. */
     public final int n;
     /** Célula -> vértice (-1 para terra). */
     public final int[] verticeDaCelula;
@@ -36,7 +35,6 @@ public final class GrafoOceanico {
     public final int[] inicio;
     public final int[] adj;
     public final float[] peso;
-    /** Número de células de terra. */
     public final int celulasTerra;
 
     public GrafoOceanico(double res) {
@@ -137,12 +135,10 @@ public final class GrafoOceanico {
         return terra[c] ? -1 : c;
     }
 
-    /** Número de arestas orientadas (soma das listas de adjacências). */
     public long arestasOrientadas() {
         return inicio[n];
     }
 
-    /** Número de arestas não orientadas |E|. */
     public long arestas() {
         return inicio[n] / 2;
     }

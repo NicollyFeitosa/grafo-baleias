@@ -43,7 +43,6 @@ public final class Dijkstra {
         d[s] = 0;
     }
 
-    /** Devolve true se d[v] diminuiu. */
     private boolean relaxa(int u, int v, double w) {
         if (d[v] > d[u] + w) {
             d[v] = d[u] + w;

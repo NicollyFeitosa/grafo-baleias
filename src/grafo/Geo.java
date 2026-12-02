@@ -1,8 +1,5 @@
 package grafo;
 
-/**
- * Funções geográficas auxiliares.
- */
 public final class Geo {
 
     /** Raio médio da Terra em km (IUGG). */

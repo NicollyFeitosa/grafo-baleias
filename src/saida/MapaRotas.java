@@ -32,14 +32,6 @@ public final class MapaRotas {
     private MapaRotas() {
     }
 
-    /**
-     * @param rotas   cada rota é uma sequência de vértices do grafo
-     * @param rotasSeguras rotas de menor risco (desenhadas por baixo, em verde)
-     * @param zonas   zonas de risco (retângulos)
-     * @param sitios  vértices dos sítios migratórios
-     * @param rotulos rótulo de cada sítio
-     * @param reproducao true se o sítio é área de reprodução
-     */
     public static void salvar(GrafoOceanico g, List<int[]> rotas, List<int[]> rotasSeguras,
                               Zona[] zonas, int[] sitios,
                               String[] rotulos, boolean[] reproducao,
