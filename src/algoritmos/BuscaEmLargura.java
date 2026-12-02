@@ -4,18 +4,11 @@ import grafo.GrafoOceanico;
 
 import java.util.Arrays;
 
-/**
- * Busca em largura (Cormen, Seção 20.2) usada para encontrar as componentes
- * conexas: uma BFS é iniciada em cada vértice ainda branco, e cada uma
- * descobre exatamente uma componente. Tempo O(V + E).
- */
 public final class BuscaEmLargura {
-
     private static final byte BRANCO = 0;
     private static final byte CINZA = 1;
     private static final byte PRETO = 2;
 
-    /** Distância em arestas desde a raiz da componente. */
     public final int[] d;
     public final int[] pi;
     public final int[] componente;

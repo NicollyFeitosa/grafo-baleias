@@ -1,15 +1,6 @@
 package algoritmos;
 
-/**
- * Fila de prioridade mínima com heap binário (Cormen, Capítulo 6).
- *
- * Os elementos são vértices 0..n-1 e as chaves ficam no vetor {@code chave},
- * compartilhado com o Dijkstra (chave = d). O vetor {@code posicao} guarda onde
- * cada vértice está no heap, permitindo o DECREASE-KEY em O(lg n).
- * O heap usa índices de 1 a tamanho, como no livro.
- */
 public final class FilaPrioridadeMinima {
-
     private final int[] heap;
     private final int[] posicao;
     private final double[] chave;
@@ -81,7 +72,6 @@ public final class FilaPrioridadeMinima {
         return min;
     }
 
-    /** Chamado depois que chave[v] diminuiu: sobe v até a posição correta. */
     public void diminuirChave(int v) {
         int i = posicao[v];
         while (i > 1 && chave[heap[pai(i)]] > chave[heap[i]]) {

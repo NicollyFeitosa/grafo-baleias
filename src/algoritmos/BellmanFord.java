@@ -1,11 +1,6 @@
 package algoritmos;
 
-/**
- * Bellman-Ford (Cormen, Seção 22.1) sobre matriz de adjacências.
- * Usado para conferir as distâncias do Floyd-Warshall. Tempo O(V·E).
- */
 public final class BellmanFord {
-
     public static final int NIL = -1;
 
     public final double[] d;

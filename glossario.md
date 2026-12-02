@@ -1,4 +1,4 @@
-# Glossário
+# Glossário para melhor entendimento do projeto
 
 ## Baleias e migração
 

@@ -1,17 +1,11 @@
 package grafo;
 
 public final class Geo {
-
-    /** Raio médio da Terra em km (IUGG). */
     public static final double RAIO_TERRA_KM = 6371.0088;
 
     private Geo() {
     }
 
-    /**
-     * Distância de círculo máximo (fórmula de haversine) entre dois pontos,
-     * em quilômetros. É usada como peso das arestas do grafo oceânico.
-     */
     public static double haversineKm(double lat1, double lon1, double lat2, double lon2) {
         double p1 = Math.toRadians(lat1);
         double p2 = Math.toRadians(lat2);

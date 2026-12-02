@@ -2,22 +2,11 @@ package algoritmos;
 
 import grafo.GrafoOceanico;
 
-/**
- * Dijkstra (Cormen, Seção 22.3) com fila de prioridade em heap binário.
- * Tempo O((V + E) lg V).
- *
- * Opcionalmente recebe um fator por vértice: o peso de (u, v) passa a ser
- * w(u, v) * fator[v]. Isso é usado para encarecer as zonas de risco; como os
- * pesos continuam não negativos, o algoritmo continua correto.
- */
 public final class Dijkstra {
-
     public static final int NIL = -1;
 
-    /** Distância mínima de s até cada vértice, em km. */
     public final double[] d;
     public final int[] pi;
-    /** Quantidade de vértices alcançados a partir de s. */
     public int extraidos;
 
     private final GrafoOceanico g;
@@ -63,7 +52,7 @@ public final class Dijkstra {
         while (!fila.vazia()) {
             int u = fila.extrairMinimo();
             if (d[u] == Double.POSITIVE_INFINITY) {
-                break; // o restante está em outra componente
+                break;
             }
             finalizado[u] = true;
             extraidos++;
@@ -77,7 +66,6 @@ public final class Dijkstra {
         }
     }
 
-    /** Caminho de s até v reconstruído pelos predecessores, ou null se não existe. */
     public int[] caminho(int s, int v) {
         if (v != s && pi[v] == NIL) {
             return null;

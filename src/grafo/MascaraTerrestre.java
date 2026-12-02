@@ -2,20 +2,9 @@ package grafo;
 
 import java.util.Arrays;
 
-/**
- * Máscara terra/mar usada para gerar o grafo oceânico.
- *
- * Continentes e ilhas maiores são polígonos simplificados (precisão de 0,5 a
- * 1 grau): suficiente para as rotas contornarem os continentes, mas não para
- * estreitos muito estreitos. Os mares Cáspio e Negro viram água isolada e
- * aparecem como componentes separadas na análise de componentes conexas.
- */
 public final class MascaraTerrestre {
-
     private MascaraTerrestre() {
     }
-
-    // Polígonos de terra: pares (lon, lat) em graus.
 
     static final double[] AMERICA_DO_NORTE = {
         -168.0, 65.6, -166.0, 68.9, -163.0, 70.3, -156.8, 71.3, -150.0, 70.5,
@@ -99,7 +88,6 @@ public final class MascaraTerrestre {
         7.0, 37.0, 3.0, 36.8, 0.0, 35.8, -2.0, 35.1, -5.3, 35.9
     };
 
-    /** Europa + Ásia, recortada no antimeridiano (a Chukotka fica em outro polígono). */
     static final double[] EURASIA = {
         -5.6, 36.05, -6.4, 36.8, -8.9, 37.0, -8.8, 38.7, -9.5, 39.4,
         -8.9, 42.0, -9.3, 43.0, -8.0, 43.7, -4.0, 43.5, -1.5, 43.4,
@@ -368,7 +356,6 @@ public final class MascaraTerrestre {
         52.0, 71.0, 56.0, 73.5, 66.0, 76.9, 68.0, 76.0, 59.0, 74.0, 57.0, 70.6
     };
 
-    /** Polígonos de terra, na ordem em que são rasterizados. */
     static final double[][] TERRAS = {
         AMERICA_DO_NORTE, AMERICA_DO_SUL, AFRICA, EURASIA, CHUKOTKA, ANTARTIDA,
         AUSTRALIA, GROENLANDIA, BAFFIN, ELLESMERE, DEVON, VICTORIA, BANKS,
@@ -378,8 +365,6 @@ public final class MascaraTerrestre {
         NOVA_ZELANDIA_SUL, TASMANIA, CUBA, HISPANIOLA, JAMAICA, PORTO_RICO,
         TERRA_NOVA, SVALBARD, NOVAIA_ZEMLIA
     };
-
-    // Mares interiores, recortados de volta como água dentro da Eurásia.
 
     static final double[] MAR_CASPIO = {
         47.0, 44.5, 47.5, 45.5, 50.0, 46.8, 53.0, 47.0, 53.0, 45.5,
@@ -396,7 +381,6 @@ public final class MascaraTerrestre {
 
     static final double[][] AGUAS_INTERIORES = { MAR_CASPIO, MAR_NEGRO };
 
-    /** Devolve um vetor de nx*ny células em que true indica terra. */
     public static boolean[] gerar(int nx, int ny, double res) {
         boolean[] terra = new boolean[nx * ny];
         for (double[] p : TERRAS) {
@@ -408,7 +392,6 @@ public final class MascaraTerrestre {
         return terra;
     }
 
-    /** Preenche o polígono por varredura de linhas (regra par-ímpar). */
     private static void rasterizar(double[] p, boolean[] terra, int nx, int ny,
                                    double res, boolean valor) {
         int n = p.length / 2;
