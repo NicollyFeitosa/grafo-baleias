@@ -1,22 +1,6 @@
 package grafo;
 
-/**
- * Grafo oceânico global G = (V, E).
- *
- * - A Terra é dividida numa grade de res x res graus; cada célula de oceano
- *   é um vértice (células de terra ficam fora do grafo).
- * - Cada vértice liga-se aos vizinhos de oceano em 16 direções: 4 ortogonais,
- *   4 diagonais e 8 "saltos de cavalo" (2x1), que deixam as rotas mais
- *   próximas de uma linha reta. Um salto só vale se não atravessar terra.
- * - A longitude -180 é vizinha da +180.
- * - O peso de cada aresta é a distância em km entre os centros das células.
- *
- * Listas de adjacências em vetores compactos (CSR): os vizinhos de u são
- * adj[inicio[u]] ... adj[inicio[u + 1] - 1], com pesos em peso[...].
- */
 public final class GrafoOceanico {
-
-    /** Deslocamentos (dx, dy) da vizinhança de 16 direções. */
     private static final int[][] DESLOCAMENTOS = {
         {1, 0}, {-1, 0}, {0, 1}, {0, -1},
         {1, 1}, {1, -1}, {-1, 1}, {-1, -1},
@@ -27,16 +11,14 @@ public final class GrafoOceanico {
     public final double res;
     public final int nx;
     public final int ny;
-    /** Número de vértices |V|. */
     public final int n;
-    /** Célula -> vértice (-1 para terra). */
+
     public final int[] verticeDaCelula;
-    /** Vértice -> célula (iy * nx + ix). */
+
     public final int[] celulaDoVertice;
     public final int[] inicio;
     public final int[] adj;
     public final float[] peso;
-    /** Número de células de terra. */
     public final int celulasTerra;
 
     public GrafoOceanico(double res) {
@@ -45,7 +27,6 @@ public final class GrafoOceanico {
         this.ny = (int) Math.round(180.0 / res);
         boolean[] terra = MascaraTerrestre.gerar(nx, ny, res);
 
-        // Numera as células de oceano como vértices.
         verticeDaCelula = new int[nx * ny];
         int cont = 0;
         int ct = 0;
@@ -66,7 +47,6 @@ public final class GrafoOceanico {
             }
         }
 
-        // Conta os graus para dimensionar os vetores.
         inicio = new int[n + 1];
         for (int u = 0; u < n; u++) {
             int c = celulaDoVertice[u];
@@ -81,7 +61,6 @@ public final class GrafoOceanico {
             inicio[u + 1] = inicio[u] + grau;
         }
 
-        // Preenche as listas de adjacências e os pesos.
         adj = new int[inicio[n]];
         peso = new float[inicio[n]];
         for (int u = 0; u < n; u++) {
@@ -103,7 +82,6 @@ public final class GrafoOceanico {
         }
     }
 
-    /** Célula de oceano vizinha pelo deslocamento (dx, dy), ou -1. */
     private int vizinho(boolean[] terra, int ix, int iy, int dx, int dy) {
         if (oceano(terra, ix + dx, iy + dy) < 0) {
             return -1;
@@ -111,7 +89,6 @@ public final class GrafoOceanico {
         int sx = Integer.signum(dx);
         int sy = Integer.signum(dy);
         if (Math.abs(dx) == 1 && Math.abs(dy) == 1) {
-            // diagonal: as duas células ortogonais devem ser oceano
             if (oceano(terra, ix + dx, iy) < 0 || oceano(terra, ix, iy + dy) < 0) {
                 return -1;
             }
@@ -127,7 +104,6 @@ public final class GrafoOceanico {
         return oceano(terra, ix + dx, iy + dy);
     }
 
-    /** Índice da célula se for oceano (com volta na longitude), senão -1. */
     private int oceano(boolean[] terra, int ix, int iy) {
         if (iy < 0 || iy >= ny) {
             return -1;
@@ -137,12 +113,10 @@ public final class GrafoOceanico {
         return terra[c] ? -1 : c;
     }
 
-    /** Número de arestas orientadas (soma das listas de adjacências). */
     public long arestasOrientadas() {
         return inicio[n];
     }
 
-    /** Número de arestas não orientadas |E|. */
     public long arestas() {
         return inicio[n] / 2;
     }
@@ -163,10 +137,6 @@ public final class GrafoOceanico {
         return verticeDaCelula[iy * nx + ix] < 0;
     }
 
-    /**
-     * Vértice de oceano mais próximo de (lat, lon): procura em anéis
-     * quadrados crescentes ao redor da célula do ponto.
-     */
     public int verticeMaisProximo(double lat, double lon) {
         int ix0 = (int) Math.floor((lon + 180) / res);
         int iy0 = (int) Math.floor((90 - lat) / res);

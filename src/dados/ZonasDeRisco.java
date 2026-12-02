@@ -1,12 +1,6 @@
 package dados;
 
-/**
- * Zonas de risco documentado para a baleia-jubarte. Cada zona é um retângulo
- * de latitude/longitude que delimita a região descrita na fonte (siglas das
- * fontes no README.txt).
- */
 public final class ZonasDeRisco {
-
     private ZonasDeRisco() {
     }
 
@@ -54,7 +48,6 @@ public final class ZonasDeRisco {
                 "ruído sísmico e exploração de petróleo e gás", "BOR17", -21.0, -15.0, -40.0, -36.5),
     };
 
-    /** Índice da primeira zona que contém o ponto, ou -1. */
     public static int zonaDe(double lat, double lon) {
         for (int i = 0; i < ZONAS.length; i++) {
             if (ZONAS[i].contem(lat, lon)) {

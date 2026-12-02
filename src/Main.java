@@ -22,19 +22,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Projeto AV3 — Grafos.
- *
- * Problema: qual é a menor rota marítima que uma baleia-jubarte pode fazer
- * entre suas áreas de reprodução e de alimentação, e quais dessas rotas
- * passam por zonas de risco (pesca, colisão com navios, poluição)?
- *
- * Uso: java -Xmx4g -cp out Main [resolucao_em_graus] [pasta_de_saida]
- */
 public final class Main {
-
     private static final String LINHA = "=".repeat(78);
     private static final float PENALIDADE_RISCO = 10f;
+    private static final String CONCLUSOES = "resultados/conclusoes_sobre_resultados.md";
 
     private static final Sitio[] SITIOS = SitiosMigratorios.SITIOS;
     private static final Corredor[] CORREDORES = SitiosMigratorios.CORREDORES;
@@ -45,6 +36,7 @@ public final class Main {
         File pastaSaida = new File(args.length > 1 ? args[1] : "resultados");
         pastaSaida.mkdirs();
         long inicio = System.nanoTime();
+        avisoConclusoes();
 
         GrafoOceanico g = construirGrafo(resolucao);
         analisarGraus(g);
@@ -60,6 +52,12 @@ public final class Main {
         salvarMapa(g, vertSitio, rotas, rotasSeguras, pastaSaida);
 
         System.out.printf("%nTempo total: %.1f s%n", (System.nanoTime() - inicio) / 1e9);
+        System.out.println();
+        avisoConclusoes();
+    }
+
+    private static void avisoConclusoes() {
+        System.out.println(">> A interpretação destes resultados está em " + CONCLUSOES);
     }
 
     private static GrafoOceanico construirGrafo(double resolucao) {
@@ -179,7 +177,6 @@ public final class Main {
         tempo(t);
     }
 
-    /** Associa cada sítio migratório ao vértice de oceano mais próximo. */
     private static int[] localizarSitios(GrafoOceanico g, BuscaEmLargura bfs) {
         secao("5. SÍTIOS MIGRATÓRIOS DA BALEIA-JUBARTE");
         int[] vert = new int[SITIOS.length];
@@ -201,10 +198,6 @@ public final class Main {
         return vert;
     }
 
-    /**
-     * Roda Dijkstra a partir de cada sítio e preenche distMar[i][j].
-     * Só mantém em memória as árvores usadas depois para desenhar as rotas.
-     */
     private static Dijkstra[] calcularCaminhosMinimos(GrafoOceanico g, int[] vert, double[][] distMar) {
         secao("6. CAMINHOS MÍNIMOS NO GRAFO GRANDE (DIJKSTRA, UMA VEZ POR SÍTIO)");
         long t = System.nanoTime();
@@ -291,10 +284,6 @@ public final class Main {
         return rotas;
     }
 
-    /**
-     * Compara a rota mínima de cada corredor com a rota de menor risco, obtida
-     * por Dijkstra com o peso das arestas multiplicado dentro das zonas de risco.
-     */
     private static List<int[]> responderZonasDeRisco(GrafoOceanico g, int[] vert, List<int[]> rotas) {
         secao("8. RESPOSTA AO PROBLEMA: CORREDORES QUE PASSAM POR ZONAS DE RISCO");
         Zona[] zonas = ZonasDeRisco.ZONAS;
@@ -352,7 +341,6 @@ public final class Main {
         return rotasSeguras;
     }
 
-    /** Rede pequena: um vértice por sítio e uma aresta por corredor documentado. */
     private static void analisarRedeDeCorredores(double[][] distMar) {
         secao("9. REDE DE CORREDORES: FLOYD-WARSHALL E FECHO TRANSITIVO");
         int k = SITIOS.length;
@@ -409,7 +397,6 @@ public final class Main {
             System.out.printf("  %s -> %s (%s): %s%n", ex[0], ex[1], km, caminhoNaRede(fw, a, b));
         }
 
-        // Bellman-Ford a partir de cada sítio deve chegar às mesmas distâncias do Floyd-Warshall.
         double maxDif = 0;
         boolean semCicloNegativo = true;
         for (int s = 0; s < k; s++) {
@@ -444,14 +431,12 @@ public final class Main {
                 + "  (matriz de distâncias por mar entre os sítios)");
     }
 
-    /** Quilometragem de uma rota: total, dentro de zonas de risco e por zona. */
     private static final class Exposicao {
         double kmTotal;
         double kmEmRisco;
         final double[] kmPorZona = new double[ZonasDeRisco.ZONAS.length];
     }
 
-    /** Cada aresta da rota conta para a zona do vértice em que ela chega. */
     private static Exposicao exposicao(GrafoOceanico g, int[] rota) {
         Exposicao e = new Exposicao();
         for (int i = 0; i + 1 < rota.length; i++) {

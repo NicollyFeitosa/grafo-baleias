@@ -8,7 +8,7 @@
 As baleias-jubarte viajam milhares de quilômetros todo ano entre as áreas onde se reproduzem (águas quentes) e as áreas onde se alimentam (águas frias). O programa responde a duas perguntas:
 
 1. **Qual é a menor rota pelo mar entre essas áreas?**
-2. **Quais dessas rotas passam por zonas perigosas para as baleias** (pesca, colisão com navios, exploração de petróleo) **e existe um caminho alternativo mais seguro?**
+2. **Quais dessas rotas passam por zonas perigosas para as baleias** (pesca, colisão com navios, exploração de petróleo)?
 
 Para isso, o oceano do planeta inteiro é transformado em um grafo:
 * O mapa é dividido em quadradinhos de `0,15` grau;
@@ -122,6 +122,13 @@ A saída é dividida em **10 seções**:
 └── relatorio/
     └── relatorio.pdf                        # relatório do projeto
 ```
+## Conclusão geral
+
+O oceano pode ser modelado como um grafo de quase 2 milhões de vértices, e os algoritmos clássicos de grafos resolvem o problema em segundos.
+
+As menores rotas calculadas ficam muito próximas das distâncias medidas por cientistas, o que valida o modelo. A comparação também mostra que a distância sozinha não explica para onde as baleias vão: fidelidade ao local e alimento também pesam.
+
+Mais da metade dos corredores cruza zonas de risco, principalmente perto da costa da América do Norte. As baleias não vão mudar suas rotas, então reduzir esse risco depende de ações humanas, como afastar rotas de navios, reduzir a velocidade das embarcações e controlar a pesca. A análise das rotas no grafo mostra em quais trechos essas ações teriam mais efeito.
 
 ---
 

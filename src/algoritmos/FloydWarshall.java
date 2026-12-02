@@ -2,19 +2,12 @@ package algoritmos;
 
 import java.util.function.IntFunction;
 
-/**
- * Caminhos mínimos entre todos os pares (Cormen, Capítulo 23) num grafo
- * pequeno dado por matriz de adjacências: w[i][j] = 0 se i = j, o peso da
- * aresta se ela existe, e INF caso contrário. Tempo Θ(n³).
- */
 public final class FloydWarshall {
-
     public static final int NIL = -1;
     public static final double INF = Double.POSITIVE_INFINITY;
 
     public final int n;
     public final double[][] dist;
-    /** Matriz de predecessores Π. */
     public final int[][] pi;
 
     public FloydWarshall(double[][] w) {
@@ -49,10 +42,6 @@ public final class FloydWarshall {
         pi = piAnt;
     }
 
-    /**
-     * IMPRIME-TODOS-PARES-CAMINHO-MIN: escreve em {@code sb} o caminho de i
-     * até j; {@code nome} converte o índice do vértice em rótulo.
-     */
     public void imprimeTodosParesCaminhoMin(int i, int j, IntFunction<String> nome, StringBuilder sb) {
         if (i == j) {
             sb.append(nome.apply(i));
@@ -65,7 +54,6 @@ public final class FloydWarshall {
         }
     }
 
-    /** TRANSITIVE-CLOSURE: t[i][j] é true se existe caminho de i até j. */
     public static boolean[][] fechoTransitivo(double[][] w) {
         int n = w.length;
         boolean[][] t = new boolean[n][n];

@@ -14,12 +14,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.imageio.ImageIO;
 
-/**
- * Desenha o grafo oceânico (projeção equirretangular) e as rotas encontradas
- * num arquivo PNG. Usa apenas java.awt/javax.imageio (nenhuma biblioteca de grafos).
- */
 public final class MapaRotas {
-
     private static final Color OCEANO = new Color(0xDCEAF5);
     private static final Color TERRA = new Color(0xC9C2B0);
     private static final Color ROTA = new Color(0xC0392B);
@@ -32,14 +27,6 @@ public final class MapaRotas {
     private MapaRotas() {
     }
 
-    /**
-     * @param rotas   cada rota é uma sequência de vértices do grafo
-     * @param rotasSeguras rotas de menor risco (desenhadas por baixo, em verde)
-     * @param zonas   zonas de risco (retângulos)
-     * @param sitios  vértices dos sítios migratórios
-     * @param rotulos rótulo de cada sítio
-     * @param reproducao true se o sítio é área de reprodução
-     */
     public static void salvar(GrafoOceanico g, List<int[]> rotas, List<int[]> rotasSeguras,
                               Zona[] zonas, int[] sitios,
                               String[] rotulos, boolean[] reproducao,
@@ -48,7 +35,6 @@ public final class MapaRotas {
         int h = larguraPx / 2;
         BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
 
-        // Fundo: cada pixel recebe a cor da célula da grade correspondente.
         for (int py = 0; py < h; py++) {
             int iy = (int) ((long) py * g.ny / h);
             for (int px = 0; px < w; px++) {
@@ -102,7 +88,7 @@ public final class MapaRotas {
                 double x2 = px(g.lon(rota[i + 1]), w);
                 double y2 = py(g.lat(rota[i + 1]), h);
                 if (Math.abs(x2 - x1) > w / 2.0) {
-                    continue; // segmento que cruza o antimeridiano
+                    continue;
                 }
                 g2.drawLine((int) x1, (int) y1, (int) x2, (int) y2);
             }
