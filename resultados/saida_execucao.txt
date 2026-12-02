@@ -1,3 +1,4 @@
+>> A interpretação destes resultados está em resultados/conclusoes_sobre_resultados.md
 
 ==============================================================================
 1. CONSTRUÇÃO DO GRAFO OCEÂNICO
@@ -7,7 +8,7 @@ Células de terra (fora do grafo): 980.565
 |V| = 1.899.435 vértices (células de oceano)
 |E| = 15.081.118 arestas não orientadas (30.162.236 entradas nas listas de adjacências)
 Requisito mínimo (1.000.000 de vértices e 500.000 arestas): ATENDIDO
-(tempo: 2,73 s)
+(tempo: 2,78 s)
 
 ==============================================================================
 2. ANÁLISE DOS GRAUS DOS VÉRTICES
@@ -45,7 +46,7 @@ Maiores componentes:
   #3:      1.902 vértices (  0,10%), exemplo em (46,88, 51,22)
   #4:          1 vértices (  0,00%), exemplo em (29,63, 32,63)
 Maior distância em saltos (BFS) a partir da raiz da componente principal: 806 arestas
-(tempo: 0,19 s)
+(tempo: 0,24 s)
 
 ==============================================================================
 4. EXISTÊNCIA DE CICLOS (DFS)
@@ -88,29 +89,29 @@ Todos os sítios estão na mesma componente (oceano global conectado): sim
 ==============================================================================
 6. CAMINHOS MÍNIMOS NO GRAFO GRANDE (DIJKSTRA, UMA VEZ POR SÍTIO)
 ==============================================================================
-  Dijkstra a partir de ABR: 1.895.477 vértices alcançados em 0,77 s
-  Dijkstra a partir de GSU: 1.895.477 vértices alcançados em 0,76 s
-  Dijkstra a partir de SSA: 1.895.477 vértices alcançados em 0,76 s
-  Dijkstra a partir de MAD: 1.895.477 vértices alcançados em 0,82 s
-  Dijkstra a partir de PAN: 1.895.477 vértices alcançados em 0,77 s
-  Dijkstra a partir de CRI: 1.895.477 vértices alcançados em 0,81 s
-  Dijkstra a partir de EQU: 1.895.477 vértices alcançados em 0,81 s
-  Dijkstra a partir de PRA: 1.895.477 vértices alcançados em 0,76 s
-  Dijkstra a partir de GMA: 1.895.477 vértices alcançados em 0,76 s
-  Dijkstra a partir de ISL: 1.895.477 vértices alcançados em 0,71 s
-  Dijkstra a partir de NOR: 1.895.477 vértices alcançados em 0,71 s
+  Dijkstra a partir de ABR: 1.895.477 vértices alcançados em 0,79 s
+  Dijkstra a partir de GSU: 1.895.477 vértices alcançados em 0,82 s
+  Dijkstra a partir de SSA: 1.895.477 vértices alcançados em 0,79 s
+  Dijkstra a partir de MAD: 1.895.477 vértices alcançados em 0,80 s
+  Dijkstra a partir de PAN: 1.895.477 vértices alcançados em 0,78 s
+  Dijkstra a partir de CRI: 1.895.477 vértices alcançados em 0,83 s
+  Dijkstra a partir de EQU: 1.895.477 vértices alcançados em 0,84 s
+  Dijkstra a partir de PRA: 1.895.477 vértices alcançados em 0,78 s
+  Dijkstra a partir de GMA: 1.895.477 vértices alcançados em 0,77 s
+  Dijkstra a partir de ISL: 1.895.477 vértices alcançados em 0,75 s
+  Dijkstra a partir de NOR: 1.895.477 vértices alcançados em 0,77 s
   Dijkstra a partir de GRO: 1.895.477 vértices alcançados em 0,75 s
-  Dijkstra a partir de HAV: 1.895.477 vértices alcançados em 0,78 s
-  Dijkstra a partir de SAK: 1.895.477 vértices alcançados em 0,73 s
-  Dijkstra a partir de GAK: 1.895.477 vértices alcançados em 0,75 s
-  Dijkstra a partir de REV: 1.895.477 vértices alcançados em 0,79 s
+  Dijkstra a partir de HAV: 1.895.477 vértices alcançados em 0,79 s
+  Dijkstra a partir de SAK: 1.895.477 vértices alcançados em 0,77 s
+  Dijkstra a partir de GAK: 1.895.477 vértices alcançados em 0,77 s
+  Dijkstra a partir de REV: 1.895.477 vértices alcançados em 0,80 s
   Dijkstra a partir de CAL: 1.895.477 vértices alcançados em 0,79 s
-  Dijkstra a partir de OKI: 1.895.477 vértices alcançados em 0,77 s
-  Dijkstra a partir de FIL: 1.895.477 vértices alcançados em 0,78 s
-  Dijkstra a partir de KAM: 1.895.477 vértices alcançados em 0,73 s
-  Dijkstra a partir de AUS: 1.895.477 vértices alcançados em 0,77 s
-  Dijkstra a partir de ANV: 1.895.477 vértices alcançados em 0,76 s
-(tempo: 16,85 s)
+  Dijkstra a partir de OKI: 1.895.477 vértices alcançados em 0,79 s
+  Dijkstra a partir de FIL: 1.895.477 vértices alcançados em 0,81 s
+  Dijkstra a partir de KAM: 1.895.477 vértices alcançados em 0,76 s
+  Dijkstra a partir de AUS: 1.895.477 vértices alcançados em 0,82 s
+  Dijkstra a partir de ANV: 1.895.477 vértices alcançados em 0,78 s
+(tempo: 17,38 s)
 
 ==============================================================================
 7. RESPOSTA AO PROBLEMA: MENOR ROTA MARÍTIMA DE CADA CORREDOR DOCUMENTADO
@@ -212,4 +213,6 @@ Verificação com Bellman-Ford (22 execuções): diferença máxima = 0,000000 k
   resultados/rotas_corredores.csv  (coordenadas de cada rota)
   resultados/distancias_maritimas_km.csv  (matriz de distâncias por mar entre os sítios)
 
-Tempo total: 27,3 s
+Tempo total: 28,1 s
+
+>> A interpretação destes resultados está em resultados/conclusoes_sobre_resultados.md

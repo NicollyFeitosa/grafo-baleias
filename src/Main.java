@@ -22,19 +22,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Projeto AV3 — Grafos.
- *
- * Problema: qual é a menor rota marítima que uma baleia-jubarte pode fazer
- * entre suas áreas de reprodução e de alimentação, e quais dessas rotas
- * passam por zonas de risco (pesca, colisão com navios, poluição)?
- *
- * Uso: java -Xmx4g -cp out Main [resolucao_em_graus] [pasta_de_saida]
- */
 public final class Main {
 
     private static final String LINHA = "=".repeat(78);
     private static final float PENALIDADE_RISCO = 10f;
+    private static final String CONCLUSOES = "resultados/conclusoes_sobre_resultados.md";
 
     private static final Sitio[] SITIOS = SitiosMigratorios.SITIOS;
     private static final Corredor[] CORREDORES = SitiosMigratorios.CORREDORES;
@@ -45,6 +37,7 @@ public final class Main {
         File pastaSaida = new File(args.length > 1 ? args[1] : "resultados");
         pastaSaida.mkdirs();
         long inicio = System.nanoTime();
+        avisoConclusoes();
 
         GrafoOceanico g = construirGrafo(resolucao);
         analisarGraus(g);
@@ -60,6 +53,12 @@ public final class Main {
         salvarMapa(g, vertSitio, rotas, rotasSeguras, pastaSaida);
 
         System.out.printf("%nTempo total: %.1f s%n", (System.nanoTime() - inicio) / 1e9);
+        System.out.println();
+        avisoConclusoes();
+    }
+
+    private static void avisoConclusoes() {
+        System.out.println(">> A interpretação destes resultados está em " + CONCLUSOES);
     }
 
     private static GrafoOceanico construirGrafo(double resolucao) {
@@ -179,7 +178,6 @@ public final class Main {
         tempo(t);
     }
 
-    /** Associa cada sítio migratório ao vértice de oceano mais próximo. */
     private static int[] localizarSitios(GrafoOceanico g, BuscaEmLargura bfs) {
         secao("5. SÍTIOS MIGRATÓRIOS DA BALEIA-JUBARTE");
         int[] vert = new int[SITIOS.length];
